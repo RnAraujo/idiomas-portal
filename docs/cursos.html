@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursos | Programa de Idiomas EPG UNAP</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f5f7fc; }
+        .navbar { background: #0b2b40; padding: 1rem 0; }
+        .navbar-brand { font-weight: 800; font-size: 1.7rem; color: #f5b042 !important; }
+        .navbar-brand span { color: white; }
+        .nav-link { color: #eef2f5 !important; font-weight: 500; }
+        .nav-link:hover, .nav-link.active { color: #f5b042 !important; }
+        .page-header { background: linear-gradient(135deg, #0b2b40 0%, #134b5e 100%); padding: 8rem 0 4rem; margin-top: 70px; color: white; text-align: center; }
+        .section-title { font-weight: 700; font-size: 1.9rem; color: #0b2b40; border-left: 6px solid #f5b042; padding-left: 1rem; margin-bottom: 2rem; }
+        .course-card { border: none; border-radius: 24px; background: white; box-shadow: 0 12px 28px rgba(0,0,0,0.05); transition: 0.3s; height: 100%; padding: 1.5rem; }
+        .course-card:hover { transform: translateY(-5px); }
+        .btn-link-custom { color: #f5b042; text-decoration: none; font-weight: 600; }
+        .btn-link-custom:hover { text-decoration: underline; }
+        .payment-card { background: white; border-radius: 20px; padding: 1.5rem; height: 100%; }
+        footer { background: #0b2b40; color: #cddfe6; padding: 2rem 0; margin-top: 3rem; text-align: center; }
+        .horario-tabla td { padding: 10px; border-bottom: 1px solid #e9ecef; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">Idiomas<span>EPG</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+            <span class="navbar-toggler-icon" style="background-color:#f5b042; border-radius:4px;"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+                <li class="nav-item"><a class="nav-link" href="docentes.html">Docentes</a></li>
+                <li class="nav-item"><a class="nav-link active" href="cursos.html">Cursos</a></li>
+                <li class="nav-item"><a class="nav-link" href="servicios.html">Servicios</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="page-header">
+    <div class="container">
+        <h1 class="fw-bold">Cursos de Idiomas</h1>
+        <p class="lead">Inglés · Portugués · Quechua · Aymara | Duración 3 meses</p>
+    </div>
+</section>
+
+<div class="container my-5">
+    <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+            <div class="course-card">
+                <h4><i class="fab fa-schlix" style="color:#f5b042;"></i> Inglés</h4>
+                <p><strong>Duración:</strong> 3 meses (120 horas)</p>
+                <p><strong>Aprenderás:</strong> Conversación fluida, redacción académica, preparación TOEFL.</p>
+                <p><strong>Horario:</strong> Lunes a Viernes 7pm-10pm</p>
+                <a href="#" class="btn-link-custom" data-bs-toggle="modal" data-bs-target="#libroModal" data-idioma="Inglés"><i class="fas fa-book"></i> Publicación en repositorio</a>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="course-card">
+                <h4><i class="fas fa-language" style="color:#f5b042;"></i> Portugués</h4>
+                <p><strong>Duración:</strong> 3 meses (108 horas)</p>
+                <p><strong>Aprenderás:</strong> Comunicación para negocios, cultura brasileña.</p>
+                <p><strong>Horario:</strong> Lunes a Viernes 7pm-10pm</p>
+                <a href="#" class="btn-link-custom" data-bs-toggle="modal" data-bs-target="#libroModal" data-idioma="Portugués"><i class="fas fa-book"></i> Publicación en repositorio</a>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="course-card">
+                <h4><i class="fas fa-mountain" style="color:#f5b042;"></i> Quechua</h4>
+                <p><strong>Duración:</strong> 3 meses (90 horas)</p>
+                <p><strong>Aprenderás:</strong> Vocabulario básico, diálogos cotidianos, cosmovisión andina.</p>
+                <p><strong>Horario:</strong> Lunes a Viernes o fines de semana</p>
+                <a href="#" class="btn-link-custom" data-bs-toggle="modal" data-bs-target="#libroModal" data-idioma="Quechua"><i class="fas fa-book"></i> Publicación en repositorio</a>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="course-card">
+                <h4><i class="fas fa-flag-checkered" style="color:#f5b042;"></i> Aymara</h4>
+                <p><strong>Duración:</strong> 3 meses (90 horas)</p>
+                <p><strong>Aprenderás:</strong> Gramática aymara, expresiones culturales.</p>
+                <p><strong>Horario:</strong> Martes y Jueves 7pm-10pm</p>
+                <a href="#" class="btn-link-custom" data-bs-toggle="modal" data-bs-target="#libroModal" data-idioma="Aymara"><i class="fas fa-book"></i> Publicación en repositorio</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5 g-4">
+        <div class="col-md-6">
+            <div class="payment-card">
+                <h5><i class="far fa-calendar-alt"></i> Horarios detallados</h5>
+                <table class="horario-tabla w-100">
+                    <tr><td><strong>Lunes a Viernes</strong></td><td>7:00 PM - 10:00 PM</td></tr>
+                    <tr><td><strong>Sábados</strong></td><td>3:00 pm - 9:00 pm</td></tr>
+                    <tr><td><strong>Domingos</strong></td><td>8:00 am - 7:00 pm</td></tr>
+                </table>
+                <div class="alert alert-warning bg-warning bg-opacity-10 mt-3">
+                    <i class="fas fa-users"></i> <strong>Grupos:</strong> Inician con mínimo 25 estudiantes - máximo 30.
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="payment-card">
+                <h5><i class="fas fa-coins"></i> Detalles de pago</h5>
+                <ul class="list-unstyled">
+                    <li><strong>Inscripción:</strong> S/. 35.00</li>
+                    <li><strong>Módulo I:</strong> S/. 170.00</li>
+                    <li><strong>Módulo II:</strong> S/. 170.00</li>
+                    <li><strong>Módulo III:</strong> S/. 170.00</li>
+                </ul>
+                <hr>
+                <p><strong>Medios de pago:</strong></p>
+                <ul>
+                    <li><i class="fas fa-university"></i> <strong>Banco de la Nación</strong> – concepto 0133: S/. 206.00</li>
+                    <li><i class="fas fa-credit-card"></i> <strong>Pagalo.pe</strong> – UNAP / concepto 0133: S/. 206.00</li>
+                    <li><i class="fas fa-wallet"></i> <strong>Caja de Posgrado</strong> – Indicar idioma: S/. 205.00</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Libro -->
+<div class="modal fade" id="libroModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title"><i class="fas fa-book"></i> Repositorio Digital</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="modalLibroBody"></div>
+            <div class="modal-footer">
+                <a href="#" id="repoLink" class="btn btn-warning-custom" target="_blank">Ver en Repositorio</a>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container text-center">
+        <p>Programa de Idiomas - Escuela de Posgrado UNAP</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const libroModal = document.getElementById('libroModal');
+    libroModal.addEventListener('show.bs.modal', function(event) {
+        const button = event.relatedTarget;
+        const idioma = button.getAttribute('data-idioma');
+        const modalBody = document.getElementById('modalLibroBody');
+        const repoLink = document.getElementById('repoLink');
+        let contenido = '';
+        let link = '#';
+        if(idioma === 'Inglés') { contenido = '<p><strong>"English for Academic Research"</strong> - John Martínez. Disponible en acceso abierto.</p>'; link = 'https://repositorio.unap.edu.pe/libro/ingles'; }
+        else if(idioma === 'Portugués') { contenido = '<p><strong>"Português para Pesquisadores"</strong> - Maria Souza. ISBN 978-85-123-7890.</p>'; link = 'https://repositorio.unap.edu.pe/libro/portugues'; }
+        else if(idioma === 'Quechua') { contenido = '<p><strong>"Qichwa Simi: Método Andino"</strong> - Rosa Huamán. Material multimedia.</p>'; link = 'https://repositorio.unap.edu.pe/libro/quechua'; }
+        else { contenido = '<p><strong>"Aymar Aru: Primer nivel"</strong> - Felipe Mamani. Texto oficial.</p>'; link = 'https://repositorio.unap.edu.pe/libro/aymara'; }
+        modalBody.innerHTML = contenido;
+        repoLink.href = link;
+    });
+</script>
+</body>
+</html>

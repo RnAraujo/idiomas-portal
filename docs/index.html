@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio | Programa de Idiomas EPG UNAP</title>
+    <!-- Bootstrap 5 + Icons + Google Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+        }
+        
+        /* Navbar */
+        .navbar {
+            background: #0b2b40;
+            padding: 1rem 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.6rem;
+            color: #f5b042 !important;
+        }
+        .navbar-brand span {
+            color: white;
+            font-weight: 500;
+        }
+        .nav-link {
+            color: #e2e8f0 !important;
+            font-weight: 500;
+            margin: 0 0.3rem;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #f5b042 !important;
+        }
+        
+        /* Hero Banner */
+        .hero-section {
+            background: linear-gradient(135deg, #0b2b40 0%, #1a4a5f 100%);
+            margin-top: 76px;
+            padding: 4rem 0;
+            position: relative;
+            color: white;
+        }
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.12;
+            z-index: 0;
+        }
+        .hero-section .container {
+            position: relative;
+            z-index: 2;
+        }
+        .hero-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        .hero-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+        .btn-warning-custom {
+            background: #f5b042;
+            border: none;
+            color: #0b2b40;
+            font-weight: 700;
+            padding: 0.75rem 1.8rem;
+            border-radius: 50px;
+            transition: 0.2s;
+        }
+        .btn-warning-custom:hover {
+            background: #e09d2c;
+            transform: translateY(-2px);
+            color: #0b2b40;
+        }
+        .btn-outline-light-custom {
+            border: 2px solid #f5b042;
+            background: transparent;
+            color: #f5b042;
+            border-radius: 50px;
+            padding: 0.7rem 1.6rem;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .btn-outline-light-custom:hover {
+            background: #f5b042;
+            color: #0b2b40;
+        }
+        
+        /* Contact Info Card */
+        .contact-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .contact-card h5 {
+            color: #f5b042;
+        }
+        
+        /* Secciones generales */
+        .section-title {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: #0b2b40;
+            border-left: 5px solid #f5b042;
+            padding-left: 1rem;
+            margin-bottom: 2rem;
+        }
+        .card-modern {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            height: 100%;
+            border: none;
+        }
+        .card-modern:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        /* Noticias y eventos */
+        .news-item {
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 1.2rem;
+            margin-bottom: 1.2rem;
+        }
+        .news-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .news-date {
+            font-size: 0.8rem;
+            color: #f5b042;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+        .event-card {
+            background: #f1f5f9;
+            border-radius: 16px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            transition: 0.2s;
+        }
+        .event-card:hover {
+            background: #e9eef3;
+        }
+        .event-day {
+            background: #0b2b40;
+            color: white;
+            border-radius: 12px;
+            padding: 8px 12px;
+            text-align: center;
+            min-width: 65px;
+        }
+        
+        /* Formulario */
+        .form-container {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        .info-container {
+            background: #0b2b40;
+            border-radius: 24px;
+            padding: 2rem;
+            color: white;
+            height: 100%;
+        }
+        .info-container i {
+            color: #f5b042;
+            margin-right: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            background: #0b2b40;
+            color: #cbd5e1;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navegación -->
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">Idiomas<span>EPG</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+            <span class="navbar-toggler-icon" style="background-color:#f5b042; border-radius:4px;"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link active" href="index.html">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+                <li class="nav-item"><a class="nav-link" href="docentes.html">Docentes</a></li>
+                <li class="nav-item"><a class="nav-link" href="cursos.html">Cursos</a></li>
+                <li class="nav-item"><a class="nav-link" href="servicios.html">Servicios</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Banner -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <h1 class="hero-title">Programa de Idiomas<br>Escuela de Posgrado UNAP</h1>
+                <p class="hero-subtitle">Domina inglés, portugués, quechua o aymara con certificación oficial. Grupos reducidos, horarios flexibles y docentes especializados.</p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="#contacto-section" class="btn btn-warning-custom"><i class="fas fa-comment-dots me-2"></i>Contáctanos</a>
+                    <a href="cursos.html" class="btn btn-outline-light-custom"><i class="fas fa-graduation-cap me-2"></i>Ver cursos</a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="contact-card">
+                    <h5 class="mb-3"><i class="fab fa-whatsapp me-2"></i> Escríbenos al WhatsApp</h5>
+                    <p class="mb-2"><i class="fab fa-whatsapp me-2"></i> 952 429 653</p>
+                    <p class="mb-3"><i class="fab fa-whatsapp me-2"></i> 916 338 891</p>
+                    <hr class="bg-white opacity-25">
+                    <p class="mb-2"><i class="fas fa-envelope me-2"></i> epgi.secretaria@unap.edu.pe</p>
+                    <p class="mb-0"><i class="fas fa-map-marker-alt me-2"></i> Ciudad Universitaria - Escuela de Posgrado - segundo piso aula 206</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Información Rápida -->
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card-modern text-center">
+                <i class="fas fa-certificate fs-1" style="color:#f5b042;"></i>
+                <h5 class="mt-3">Certificación Oficial</h5>
+                <p class="small text-muted">Avalado por la Universidad Nacional del Altiplano</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card-modern text-center">
+                <i class="fas fa-clock fs-1" style="color:#f5b042;"></i>
+                <h5 class="mt-3">Horarios Flexibles</h5>
+                <p class="small text-muted">Presencial y virtual, adaptado a profesionales</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card-modern text-center">
+                <i class="fas fa-users fs-1" style="color:#f5b042;"></i>
+                <h5 class="mt-3">Grupos Reducidos</h5>
+                <p class="small text-muted">Mínimo 25 - Máximo 30 estudiantes por grupo</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- NOTICIAS Y EVENTOS DESTACADOS -->
+<div class="container py-4">
+    <div class="row g-5">
+        <!-- Columna de Noticias -->
+        <div class="col-lg-7">
+            <h2 class="section-title">📰 Noticias destacadas</h2>
+            
+            <div class="card-modern">
+                <div class="news-item">
+                    <div class="news-date"><i class="far fa-calendar-alt me-1"></i> 15 de Mayo, 2026</div>
+                    <h4 class="fs-5 fw-bold">Nueva convocatoria: Cursos de idiomas - Ciclo Invierno 2026</h4>
+                    <p class="text-muted small">Las inscripciones están abiertas para los cursos de Inglés, Portugués, Quechua y Aymara. Inicio de clases: 10 de junio. Descuento del 15% para estudiantes de posgrado.</p>
+                    <a href="cursos.html" class="text-decoration-none fw-semibold" style="color:#f5b042;">Leer más →</a>
+                </div>
+                
+                <div class="news-item">
+                    <div class="news-date"><i class="far fa-calendar-alt me-1"></i> 2 de Mayo, 2026</div>
+                    <h4 class="fs-5 fw-bold">Lanzamiento del Repositorio Digital de Materiales Didácticos</h4>
+                    <p class="text-muted small">El Programa de Idiomas presenta su nuevo repositorio con libros, guías y audios de acceso libre. Disponible para toda la comunidad universitaria.</p>
+                    <a href="servicios.html" class="text-decoration-none fw-semibold" style="color:#f5b042;">Acceder al repositorio →</a>
+                </div>
+                
+                <div class="news-item">
+                    <div class="news-date"><i class="far fa-calendar-alt me-1"></i> 25 de Abril, 2026</div>
+                    <h4 class="fs-5 fw-bold">Docentes del programa publican libro "Metodologías para la enseñanza de lenguas originarias"</h4>
+                    <p class="text-muted small">Los docentes Rosa Huamán y Felipe Mamani presentan su obra conjunta, disponible en el repositorio digital institucional.</p>
+                    <a href="#" class="text-decoration-none fw-semibold" style="color:#f5b042;">Ver publicación →</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Columna de Eventos -->
+        <div class="col-lg-5">
+            <h2 class="section-title">📅 Próximos eventos</h2>
+            
+            <div class="card-modern">
+                <div class="event-card">
+                    <div class="d-flex gap-3 align-items-center">
+                        <div class="event-day text-center">
+                            <div class="fw-bold fs-4">28</div>
+                            <div class="small">MAY</div>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Webinar: "Importancia del Inglés en la Investigación"</h6>
+                            <p class="small text-muted mb-0"><i class="far fa-clock me-1"></i> 7:00 PM | Vía Zoom</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="event-card">
+                    <div class="d-flex gap-3 align-items-center">
+                        <div class="event-day text-center">
+                            <div class="fw-bold fs-4">05</div>
+                            <div class="small">JUN</div>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Taller de Quechua para principiantes (gratuito)</h6>
+                            <p class="small text-muted mb-0"><i class="fas fa-map-marker-alt me-1"></i> Aula 206 - Escuela de Posgrado</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="event-card">
+                    <div class="d-flex gap-3 align-items-center">
+                        <div class="event-day text-center">
+                            <div class="fw-bold fs-4">10</div>
+                            <div class="small">JUN</div>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Inicio de cursos regulares - Ciclo Invierno</h6>
+                            <p class="small text-muted mb-0"><i class="far fa-calendar-alt me-1"></i> Matrículas abiertas hasta el 8 de junio</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="event-card">
+                    <div class="d-flex gap-3 align-items-center">
+                        <div class="event-day text-center">
+                            <div class="fw-bold fs-4">15</div>
+                            <div class="small">JUN</div>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Conferencia: "Portugues para Negocios y Academía"</h6>
+                            <p class="small text-muted mb-0"><i class="fas fa-chalkboard-user me-1"></i> Transmisión en vivo</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<br>
+
+<!-- SECCIÓN INFORMACIÓN GENERAL + FORMULARIO DE CONTACTO -->
+<div class="container py-5" id="contacto-section">
+    <div class="row g-5">
+        <div class="col-lg-6">
+            <div class="info-container">
+                <h3 class="mb-4"><i class="fas fa-info-circle"></i> Información general</h3>
+                <p>El Programa de Idiomas de la Escuela de Posgrado brinda formación en lenguas extranjeras y lenguas originarias con enfoque comunicativo e inmersión cultural.</p>
+                <hr class="bg-white opacity-25">
+                <div class="mt-3">
+                    <p><i class="fas fa-check-circle"></i> <strong>Certificación:</strong> Aval oficial por la Universidad Nacional del Altiplano</p>
+                    <p><i class="fas fa-clock"></i> <strong>Horarios:</strong> Presencial y virtual (clases en vivo)</p>
+                    <p><i class="fas fa-users"></i> <strong>Grupos:</strong> Mínimo 25 - Máximo 30 estudiantes</p>
+                    <p><i class="fas fa-chalkboard-user"></i> <strong>Modalidad:</strong> Clases dinámicas con docentes especializados</p>
+                    <p><i class="fas fa-book-open"></i> <strong>Repositorio digital:</strong> Materiales exclusivos descargables</p>
+                </div>
+                <div class="mt-4 p-3 rounded-3" style="background: rgba(255,255,255,0.1);">
+                    <i class="fas fa-headset"></i> <strong>Atención presencial:</strong> Lunes a Viernes 9:00 am - 5:00 pm, aula 206
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-6">
+            <div class="form-container">
+                <h3 class="mb-4" style="color:#0b2b40;"><i class="fas fa-paper-plane me-2" style="color:#f5b042;"></i>Formulario de contacto</h3>
+                <form id="contactFormIndex">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Nombre completo *</label>
+                        <input type="text" class="form-control" id="nombreContact" placeholder="Ej: Juan Pérez" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Número celular *</label>
+                        <input type="tel" class="form-control" id="celularContact" placeholder="Ej: 952 429 653" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Correo electrónico *</label>
+                        <input type="email" class="form-control" id="emailContact" placeholder="ejemplo@correo.com" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Mensaje / Consulta</label>
+                        <textarea class="form-control" rows="3" id="mensajeContact" placeholder="¿En qué curso estás interesado? ¿Alguna consulta específica?"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-warning-custom w-100">Enviar mensaje <i class="fas fa-arrow-right ms-2"></i></button>
+                    <div id="formResponse" class="mt-3"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Servicios rápidos -->
+<div class="container py-4">
+    <h2 class="section-title">⚡ Nuestros Servicios</h2>
+    <div class="row g-3">
+        <div class="col-md-2 col-6">
+            <div class="card-modern text-center py-3">
+                <i class="fas fa-chalkboard-user fs-3" style="color:#f5b042;"></i>
+                <p class="mb-0 small fw-semibold mt-2">Capacitaciones</p>
+            </div>
+        </div>
+        <div class="col-md-2 col-6">
+            <div class="card-modern text-center py-3">
+                <i class="fas fa-laptop-code fs-3" style="color:#f5b042;"></i>
+                <p class="mb-0 small fw-semibold mt-2">Sistema Académico</p>
+            </div>
+        </div>
+        <div class="col-md-2 col-6">
+            <div class="card-modern text-center py-3">
+                <i class="fas fa-chalkboard fs-3" style="color:#f5b042;"></i>
+                <p class="mb-0 small fw-semibold mt-2">Aula Virtual</p>
+            </div>
+        </div>
+        <div class="col-md-2 col-6">
+            <div class="card-modern text-center py-3">
+                <i class="fas fa-archive fs-3" style="color:#f5b042;"></i>
+                <p class="mb-0 small fw-semibold mt-2">Repositorio</p>
+            </div>
+        </div>
+        <div class="col-md-2 col-6">
+            <div class="card-modern text-center py-3">
+                <i class="fas fa-database fs-3" style="color:#f5b042;"></i>
+                <p class="mb-0 small fw-semibold mt-2">Gestión de datos</p>
+            </div>
+        </div>
+        <div class="col-md-2 col-6">
+            <div class="card-modern text-center py-3">
+                <i class="fas fa-headset fs-3" style="color:#f5b042;"></i>
+                <p class="mb-0 small fw-semibold mt-2">Soporte</p>
+            </div>
+        </div>
+    </div>
+    <div class="text-center mt-4">
+        <a href="servicios.html" class="btn btn-outline-secondary btn-sm rounded-pill px-4">Ver todos los servicios →</a>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6 text-md-start text-center mb-3 mb-md-0">
+                <p class="mb-1"><i class="fas fa-graduation-cap me-2"></i>Programa de Idiomas - Escuela de Posgrado UNAP</p>
+                <small>Ciudad Universitaria - Segundo piso aula 206 | epgi.secretaria@unap.edu.pe</small>
+            </div>
+            <div class="col-md-6 text-md-end text-center">
+                <a href="#" class="text-white-50 me-3"><i class="fab fa-whatsapp fa-lg"></i></a>
+                <a href="#" class="text-white-50 me-3"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="text-white-50 me-3"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="text-white-50"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+        <hr class="bg-white opacity-25 my-3">
+        <p class="text-center small mb-0">&copy; 2026 Todos los derechos reservados | Universidad Nacional del Altiplano - Escuela de Posgrado</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Formulario de contacto
+    const contactForm = document.getElementById('contactFormIndex');
+    const responseDiv = document.getElementById('formResponse');
+    
+    contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const nombre = document.getElementById('nombreContact').value.trim();
+        const celular = document.getElementById('celularContact').value.trim();
+        const email = document.getElementById('emailContact').value.trim();
+        
+        if(!nombre || !celular || !email) {
+            responseDiv.innerHTML = '<div class="alert alert-danger">⚠️ Por favor completa todos los campos obligatorios.</div>';
+            return;
+        }
+        
+        responseDiv.innerHTML = `<div class="alert alert-success">✅ ¡Gracias ${nombre}! Nos comunicaremos al ${celular} o vía email a la brevedad.</div>`;
+        contactForm.reset();
+        
+        setTimeout(() => {
+            responseDiv.innerHTML = '';
+        }, 5000);
+    });
+</script>
+</body>
+</html>
